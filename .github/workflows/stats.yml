@@ -5,26 +5,27 @@ push:
 branches: [main]
 
 jobs:
-build:
-runs-on: ubuntu-latest
-permissions:
-contents: write
+ build:
+  runs-on: ubuntu-latest
+  permissions:
+   contents: write
 
 steps:
 
-Checkout repo
--uses: actions/checkout@v5
+- name: Checkout repo
+ uses: actions/checkout@v5
 
-name: Setup Python
--uses: actions/setup-python@v5
+-name: Setup Python
+uses: actions/setup-python@v5
 with:
 python-version: '3.13'
 
-name: Run script
+-name: Run script
 run: python ./Roadmap/stats.py
-name: Commit and Push changes
+-name: Commit and Push changes
 uses: stefanzweifel/git-auto-commit-action@v6
 with:
 commit_message: Update stats
 commit_user_name: Sheyla [GitHub Actions]
 commit_user_email: sheylifr48@gmail.com
+commit_author: sheyla
